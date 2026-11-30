@@ -46,13 +46,16 @@ This project is an end-to-end text intelligence and sentiment classification sys
 │   ├── baseline_models.py        # Trains and evaluates the classical baseline models
 │   ├── deep_model.py             # Trains and evaluates the feedforward neural network
 │   ├── model_comparison.py       # Combines all models into one comparison table and figures
+│   ├── error_analysis.py         # Error rates by star rating and review type across models
 │   └── app_models.py             # Refits the tuned classical models for the app (models/)
 └── results/
     ├── feature_engineering/      # Word frequency chart, chi-square top-10 features, summary JSON
     ├── baseline/                 # Metrics table, confusion matrices, top-10 LR features,
     │                             # and misclassified test reviews for error analysis
-    └── comparison/               # M3 model comparison table, confusion matrix for every
-                                  # model, and neural network loss curves
+    ├── comparison/               # M3 model comparison table, confusion matrix for every
+    │                             # model, and neural network loss curves
+    └── error_analysis/           # Final report error analysis: error rates by star rating,
+                                  # review type, and reviews every model misclassified
 ```
 
 ## Getting Started
@@ -84,6 +87,7 @@ python src/verify_outputs.py        # sanity checks on the split, labels, and fe
 python src/baseline_models.py       # writes results/baseline/ (takes a few minutes because of KNN tuning)
 python src/deep_model.py            # feedforward neural network (needs PyTorch: pip install torch)
 python src/model_comparison.py      # writes results/comparison/
+python src/error_analysis.py        # writes results/error_analysis/
 ```
 
 ## Running the App
