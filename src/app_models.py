@@ -51,11 +51,19 @@ def model_path(key):
     return MODELS / f"{key}.joblib"
 
 
+def best_params(key):
+    return baseline_results()[SPECS[key][0]]["best_params"]
+
+
 def load_or_train(key, save=True):
     path = model_path(key)
     if path.exists():
         try:
-            return joblib.load(path)
+            model = joblib.load(path)
+            saved = model.get_params()
+            # Reuse the saved model only if it was trained with the current tuned settings.
+            if all(saved.get(k) == v for k, v in best_params(key).items()):
+                return model
         except Exception:
             pass  # e.g. saved with a different scikit-learn version: retrain below
     model = train(key)

@@ -76,7 +76,9 @@ with tab_cm:
                                    "Share": cm[t][p] / sum(cm[t])}
                                   for t in (0, 1) for p in (0, 1)])
             base = alt.Chart(cells).encode(
-                x=alt.X("Predicted:N", sort=LABELS, axis=alt.Axis(labelAngle=0, orient="top")),
+                x=alt.X("Predicted:N", sort=LABELS, axis=alt.Axis(
+                    labelAngle=0, orient="top",
+                    labelExpr="datum.label == 'Negative/Neutral' ? ['Negative/', 'Neutral'] : datum.label")),
                 y=alt.Y("True:N", sort=LABELS))
             heat = base.mark_rect(stroke="white", strokeWidth=2).encode(
                 color=alt.Color("Share:Q", legend=None,

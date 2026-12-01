@@ -69,7 +69,7 @@ class SklearnModel(SentimentModel):
 DESCRIPTIONS = {
     "logreg": "Weighs every word on TF-IDF features. Best classical model.",
     "nb": "Probabilistic word-count model on Bag-of-Words features.",
-    "knn": "Votes among the 5 most similar training reviews (cosine similarity on TF-IDF).",
+    "knn": "Votes among the {n_neighbors} most similar training reviews (cosine similarity on TF-IDF).",
 }
 
 
@@ -77,9 +77,13 @@ DESCRIPTIONS = {
 def load_models() -> dict[str, SentimentModel]:
     vectorizers = {rep: joblib.load(FEATURES / f"{rep}_vectorizer.joblib")
                    for rep in ("bow", "tfidf")}
-    return {key: SklearnModel(key=key, name=name, description=DESCRIPTIONS[key],
-                              vectorizer=vectorizers[rep], model=load_or_train(key))
-            for key, (name, rep, _) in SPECS.items()}
+    models = {}
+    for key, (name, rep, _) in SPECS.items():
+        model = load_or_train(key)
+        models[key] = SklearnModel(key=key, name=name,
+                                   description=DESCRIPTIONS[key].format(**model.get_params()),
+                                   vectorizer=vectorizers[rep], model=model)
+    return models
 
 
 def analyze(summary: str, review: str, models: list[SentimentModel]) -> tuple[str, pd.DataFrame]:

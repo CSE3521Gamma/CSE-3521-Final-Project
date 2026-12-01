@@ -83,7 +83,7 @@ for col, row in zip(st.columns(len(results)), results.itertuples()):
         st.markdown(f"### :{color}[{icon} {row.Prediction}]")
         confidence = max(row.p_positive, 1 - row.p_positive)
         st.metric("Confidence", f"{confidence:.0%}")
-        st.progress(row.p_positive, text=f"P(positive) = {row.p_positive:.1%}")
+        st.caption(f"P(positive) = {row.p_positive:.1%}")
         st.caption(models[row.key].description)
 
 # Probability chart: one bar per model, 50% line marks the decision threshold.
